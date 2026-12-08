@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HZ Earn - Earn Rewards</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071a2d;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#102b43;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;top:0;
+}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#f4c52b}
+.balance{
+ background:#18364f;
+ padding:12px;border-radius:15px;
+ color:#f4c52b;font-weight:bold
+}
+.container{padding:18px}
+h2{margin-top:28px}
+.tabs{
+ display:flex;gap:8px;margin:18px 0;
+}
+.tabs button{
+ flex:1;padding:13px 5px;
+ background:#203b43;color:white;
+ border:1px solid #b49b30;
+ border-radius:12px;font-weight:bold;
+}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.card{
+ background:#142e46;
+ border:1px solid #344b60;
+ border-radius:15px;
+ padding:17px;
+}
+.number{font-size:25px;color:#f5c52b;font-weight:bold}
+.offers{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.offer{
+ background:#18354e;
+ border:1px solid #53606a;
+ border-radius:14px;
+ padding:16px 10px;
+ text-align:center;
+}
+.offer .emoji{font-size:38px}
+.offer h3{font-size:15px}
+.offer p{color:#b9c9d8;font-size:12px}
+.offer button{
+ background:#edbd20;
+ color:#102238;
+ border:0;padding:10px;
+ border-radius:9px;font-weight:bold;
+}
+.notice{
+ margin-top:20px;
+ background:#18354e;
+ padding:15px;border-radius:12px;
+ color:#c8d5e0;line-height:1.6;
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#102b43;
+ display:flex;justify-content:space-around;
+ padding:13px 3px;
+ border-top:1px solid #41536a;
+}
+nav a{
+ color:white;text-decoration:none;
+ text-align:center;font-size:12px;
+}
+nav span{display:block;font-size:21px;margin-bottom:5px}
+main{padding-bottom:90px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">HZ<span>Earn</span></div>
+ <div class="balance">$ 0.00</div>
+</header>
+
+<main class="container">
+ <h2>👋 Welcome to HZ Earn</h2>
+ <p style="color:#aebdcb">Earn Rewards • Play Games • Complete Offers</p>
+
+ <div class="stats">
+  <div class="card">
+   <p>Available Balance</p>
+   <div class="number">$0.00</div>
+  </div>
+  <div class="card">
+   <p>Total Coins</p>
+   <div class="number">0</div>
+  </div>
+ </div>
+
+ <h2>👑 Recommended Offers</h2>
+ <div class="tabs">
+  <button>🤖 Android</button>
+  <button>🖥 Desktop</button>
+  <button>🍎 iOS</button>
+ </div>
+
+ <div class="offers">
+  <div class="offer">
+   <div class="emoji">🎮</div>
+   <h3>Play Games</h3>
+   <p>Discover game offers</p>
+   <button onclick="demo()">Explore</button>
+  </div>
+  <div class="offer">
+   <div class="emoji">💎</div>
+   <h3>Surveys</h3>
+   <p>Discover survey offers</p>
+   <button onclick="demo()">Explore</button>
+  </div>
+  <div class="offer">
+   <div class="emoji">🎁</div>
+   <h3>Special Offers</h3>
+   <p>More rewards coming soon</p>
+   <button onclick="demo()">Explore</button>
+  </div>
+  <div class="offer">
+   <div class="emoji">🏆</div>
+   <h3>Rewards</h3>
+   <p>Reward center</p>
+   <button onclick="demo()">Explore</button>
+  </div>
+ </div>
+
+ <h2>💰 Offer Walls</h2>
+ <div class="card">
+  <h3>All Providers</h3>
+  <p style="color:#b9c9d8">
+   Offer providers will be connected after approval.
+  </p>
+  <p>CPAlead • AdGem • Adscend Media</p>
+ </div>
+
+ <h2>💳 Cashout</h2>
+ <div class="card">
+  <p>Available balance: $0.00</p>
+  <p style="color:#b9c9d8">
+   Withdrawals will be available after payment system setup.
+  </p>
+ </div>
+
+ <div class="notice">
+  <b>Welcome to HZ Earn!</b><br>
+  This is the first demo version of our website.
+  Real earning and withdrawals are not active yet.
+ </div>
+</main>
+
+<nav>
+ <a href="#"><span>☰</span>Menu</a>
+ <a href="#cashout"><span>💰</span>Cashout</a>
+ <a href="#"><span>🏠</span>Earn</a>
+ <a href="#offers"><span>📋</span>Offers</a>
+ <a href="#"><span>🎁</span>Rewards</a>
+</nav>
+
+<script>
+function demo(){
+ alert("Welcome to HZ Earn! This feature is coming soon.");
+}
+</script>
+</body>
+</html>
