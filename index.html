@@ -190,10 +190,72 @@ main{padding-bottom:90px}
  <a href="#"><span>🎁</span>Rewards</a>
 </nav>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function demo(){
- alert("Welcome to HZ Earn! This feature is coming soon.");
+const SUPABASE_URL = "https://yxkgkerbmfsmrjlxhfvv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uVqLjFIm9hPWgNOm3VKfsQ_jszo_RGt";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showMessage(message) {
+  document.getElementById("authMessage").textContent = message;
+}
+
+async function registerUser() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  if (!email || !password) return showMessage("Email ও Password দিন।");
+
+  const { error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: "https://hz-earn-wdxt.vercel.app/"
+    }
+  });
+
+  showMessage(error ? error.message : "Email যাচাই করার জন্য Inbox দেখুন।");
+}
+
+async function loginUser() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  showMessage(error ? error.message : "Login সফল হয়েছে!");
+}
+
+async function resetPassword() {
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) return showMessage("আগে Email লিখুন।");
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://hz-earn-wdxt.vercel.app/"
+  });
+
+  showMessage(error ? error.message : "Password reset email পাঠানো হয়েছে।");
+}
+
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+  showMessage(error ? error.message : "Logout সফল হয়েছে।");
+}
+
+function demo() {
+  alert("Welcome to HZ Earn!");
 }
 </script>
+</body>
+</html>
+
 </body>
 </html>
