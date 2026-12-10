@@ -98,6 +98,17 @@ main{padding-bottom:90px}
  <div class="balance">$ 0.00</div>
 </header>
 
+<section id="authPanel" style="background:#142e46;padding:20px;margin:18px;border-radius:15px;color:white">
+  <h2>HZ Earn Account</h2>
+  <input id="authEmail" type="email" placeholder="আপনার Email" style="width:100%;padding:12px;margin:8px 0">
+  <input id="authPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0">
+  <button onclick="registerUser()">Create Account</button>
+  <button onclick="loginUser()">Login</button>
+  <button onclick="resetPassword()">Forgot Password?</button>
+  <p id="authMessage"></p>
+  <button onclick="logoutUser()">Logout</button>
+</section>
+
 <main class="container">
  <h2>👋 Welcome to HZ Earn</h2>
  <p style="color:#aebdcb">Earn Rewards • Play Games • Complete Offers</p>
